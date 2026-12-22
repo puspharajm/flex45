@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b12">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>FLEX45 — Daily Performance Tracker</title>
+<style>
+:root{
+  --bg:#f3f6f2;--surface:#fff;--ink:#14251d;--muted:#718078;--line:#e4ebe5;
+  --green:#16833b;--green2:#0d5c2a;--mint:#eaf6ed;--blue:#2457bd;--bluebg:#edf3ff;
+  --amber:#c78308;--amberbg:#fff7e7;--orange:#d94a17;--orangebg:#fff0e9;
+  --purple:#6540a4;--purplebg:#f3effb;--teal:#087d79;--tealbg:#e9f7f5;
+  --shadow:0 14px 40px rgba(20,48,31,.07);--radius:18px
+}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{max-width:1500px;margin:auto;padding:26px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}.brandmark{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#1d9b4a,#075a29);display:grid;place-items:center;color:#fff;font-size:23px;font-weight:900;box-shadow:0 8px 20px #16833b33}
+.brandname{font-size:15px;font-weight:850;letter-spacing:.11em}.brandname small{display:block;color:var(--muted);font-size:10px;letter-spacing:.18em;margin-top:2px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 14px;border-radius:11px;font-weight:700;display:inline-flex;align-items:center;gap:8px}.btn.primary{background:var(--green);border-color:var(--green);color:white}.btn.dark{background:#10271a;color:#fff;border-color:#10271a}.btn:hover{transform:translateY(-1px);box-shadow:0 5px 15px #10271a12}
+.hero{background:linear-gradient(115deg,#071b12 0%,#0d3e20 58%,#16753a 100%);color:#fff;border-radius:24px;padding:30px 32px;display:grid;grid-template-columns:1.4fr .6fr;gap:24px;align-items:center;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"45";position:absolute;right:5%;top:-65px;font-size:280px;font-weight:950;color:#ffffff0b;line-height:1}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.19em;text-transform:uppercase;color:#a8e6b8}.hero h1{font-size:clamp(42px,6vw,72px);line-height:.95;margin:10px 0 7px;letter-spacing:-.055em}.hero h1 span{color:#8be06b}.hero p{margin:0;color:#d2e9d8;font-size:14px}.hero-right{z-index:1;text-align:right}.hero-right strong{display:block;font-size:15px;letter-spacing:.08em}.hero-right span{display:block;color:#a8e6b8;font-size:12px;margin-top:5px}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 22px}.field-card,.panel,.metric{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 4px 18px #15382208}
+.field-card{padding:13px 15px}.field-card label,.field label{display:block;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}.field-card input,.field-card select{border:0;outline:0;width:100%;font-weight:750;color:var(--ink);background:transparent}
+.section-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.panel{padding:0;overflow:hidden}.span-12{grid-column:span 12}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}
+.panel-head{padding:13px 17px;color:#fff;display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.025em}.panel-head .num{width:27px;height:27px;border-radius:9px;background:#ffffff25;display:grid;place-items:center;font-size:15px}.head-green{background:linear-gradient(90deg,#0d642b,#218f42)}.head-blue{background:linear-gradient(90deg,#173f98,#2b64cb)}.head-amber{background:linear-gradient(90deg,#bd7900,#e4a10a)}.head-orange{background:linear-gradient(90deg,#bd3d0d,#ed641c)}.head-purple{background:linear-gradient(90deg,#4b2c87,#7652b6)}.head-teal{background:linear-gradient(90deg,#076c68,#159b91)}
+.panel-body{padding:17px}.triple{display:grid;grid-template-columns:repeat(3,1fr)}.habit{padding:3px 16px 7px;border-right:1px solid var(--line)}.habit:first-child{padding-left:0}.habit:last-child{border:0;padding-right:0}.habit-title{display:flex;align-items:center;gap:12px;margin-bottom:12px}.habit-icon{width:47px;height:47px;border-radius:50%;border:1.5px solid #a8cfb0;background:#f4fbf5;display:grid;place-items:center;font-size:22px}.habit h3{font-size:13px;color:var(--green2);margin:0;font-weight:850}.checkline{display:flex;align-items:center;gap:8px;font-weight:650;font-size:12px;margin:8px 0}.checkline input,.tick input{accent-color:var(--green);width:16px;height:16px}
+input[type=text],input[type=number],input[type=date],textarea,select{border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:#fbfdfb;width:100%;outline:none;color:var(--ink)}
+input:focus,textarea:focus,select:focus{border-color:#69b77c;box-shadow:0 0 0 3px #16833b13}textarea{resize:vertical;min-height:64px}.line-input{border:0!important;border-bottom:1px solid #aab7ae!important;border-radius:0!important;background:transparent!important;padding:6px 2px!important;box-shadow:none!important}
+.field{margin:11px 0}.field small{color:var(--muted)}.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+table{border-collapse:collapse;width:100%;font-size:12px}th{background:#f2f6f3;color:#52645a;text-align:left;font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:9px;border:1px solid var(--line)}td{padding:5px;border:1px solid var(--line)}td input{border:0!important;background:transparent!important;padding:7px!important;box-shadow:none!important}
+.table-actions{display:flex;justify-content:space-between;align-items:center;margin-top:10px;color:var(--muted);font-size:12px}.mini-btn{border:0;background:#edf6ef;color:var(--green2);border-radius:8px;padding:7px 10px;font-weight:750}
+.option-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tick{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:650}.tick input{accent-color:var(--green)}
+.content-types{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.type{border:1px solid var(--line);padding:10px 6px;border-radius:11px;text-align:center;font-size:11px;font-weight:750;background:#fff}.type input{accent-color:var(--purple)}.type .emoji{display:block;font-size:20px;margin-bottom:4px}
+.score-layout{display:grid;grid-template-columns:1fr 130px;gap:16px;align-items:center}.score-table td:first-child{font-weight:650}.score-table td:nth-child(2){text-align:center;color:var(--muted)}.score-table td:last-child{text-align:center}.score-table input{width:17px;height:17px;accent-color:var(--green)}
+.score-circle{width:125px;height:125px;border:2px solid #8bbd96;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin:auto}.score-circle strong{font-size:30px;color:var(--green2)}.score-circle span{font-size:10px;font-weight:850;color:var(--muted);letter-spacing:.08em}
+.reflection{display:grid;gap:7px}.reflect-row{display:grid;grid-template-columns:22px 1fr 1.3fr;gap:8px;align-items:center;font-size:11px;font-weight:650}.reflect-num{width:19px;height:19px;background:var(--green);color:#fff;border-radius:50%;display:grid;place-items:center;font-size:10px}
+.stars{display:flex;gap:4px}.stars button{border:0;background:transparent;color:#c5cec7;font-size:20px;padding:0 2px}.stars button.active{color:#e6a31b}
+.kpis{display:grid;grid-template-columns:repeat(8,1fr);gap:9px;margin-top:16px}.metric{padding:13px 10px;text-align:center}.metric .ico{font-size:19px}.metric b{display:block;font-size:19px;margin:4px 0 1px}.metric span{font-size:10px;color:var(--muted);font-weight:750}
+.syncbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;padding:14px 17px;background:#fff;border:1px solid var(--line);border-radius:14px}.sync-state{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}.dot{width:8px;height:8px;background:#c78a16;border-radius:50%}.dot.ok{background:#1b9b4b}.footer{text-align:center;padding:24px 10px;color:#6b7c72;font-size:11px;font-weight:800;letter-spacing:.12em}
+.toast{position:fixed;right:22px;bottom:22px;background:#10271a;color:#fff;padding:13px 17px;border-radius:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none;z-index:10}.toast.show{opacity:1;transform:translateY(0)}
+.app[hidden],.auth-shell[hidden],.admin-panel[hidden],.auth-card [hidden]{display:none!important}
+.auth-shell{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(145deg,#f3f6f2,#eaf6ed)}
+.auth-card{width:min(100%,440px);padding:30px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+.auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.auth-brand .brandmark{width:42px;height:42px}
+.auth-card h1{font-size:25px;margin:0 0 6px}
+.auth-card p{color:var(--muted);margin:0 0 18px}
+.auth-card label{display:block;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:14px 0 6px}
+.auth-card input{border:1px solid var(--line);border-radius:9px;padding:11px;width:100%;background:#fbfdfb}
+.auth-card .btn{width:100%;justify-content:center;margin-top:16px}
+.auth-links{display:flex;justify-content:space-between;gap:12px;margin-top:14px}
+.auth-links button{border:0;background:transparent;color:var(--green2);font-weight:750;padding:4px 0}
+.auth-message{min-height:20px;margin-top:12px!important;font-size:12px;color:var(--orange)!important}
+.account-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.account-label{font-size:12px;color:var(--muted);font-weight:700}
+.admin-panel{margin-bottom:20px}
+.admin-panel .panel-body{overflow-x:auto}
+.admin-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.admin-stat{padding:14px;border:1px solid var(--line);border-radius:12px;background:#fbfdfb}
+.admin-stat strong{display:block;font-size:22px}
+.admin-stat span{font-size:10px;color:var(--muted);font-weight:750;text-transform:uppercase}
+.account-table td{padding:9px}
+.account-table .btn{padding:6px 9px;font-size:11px}
+@media(max-width:1000px){.span-7,.span-5{grid-column:span 12}.span-6,.span-4{grid-column:span 6}.kpis{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:680px){.app{padding:13px}.topbar{align-items:flex-start;flex-direction:column}.actions{width:100%}.actions .btn{flex:1;justify-content:center}.account-actions{width:100%}.account-actions .btn{flex:1;justify-content:center}.hero{grid-template-columns:1fr;padding:24px}.hero-right{text-align:left}.meta{grid-template-columns:1fr 1fr}.span-6,.span-4{grid-column:span 12}.triple{grid-template-columns:1fr}.habit,.habit:first-child,.habit:last-child{padding:13px 0;border-right:0;border-bottom:1px solid var(--line)}.habit:last-child{border:0}.content-types{grid-template-columns:repeat(2,1fr)}.score-layout{grid-template-columns:1fr}.score-circle{margin-top:10px}.syncbar{align-items:flex-start;flex-direction:column}.reflect-row{grid-template-columns:22px 1fr}.reflect-row input{grid-column:2}.kpis{grid-template-columns:repeat(2,1fr)}.admin-stats{grid-template-columns:1fr 1fr}.auth-card{padding:23px}}
+@media(max-width:680px){
+.mobile-nav{position:fixed;z-index:20;left:12px;right:12px;bottom:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:7px;background:#10271a;border:1px solid #ffffff1a;border-radius:17px;box-shadow:0 12px 35px #071b1240}
+.mobile-nav a{color:#d9e9dd;text-decoration:none;text-align:center;font-size:10px;font-weight:750;padding:7px 2px;border-radius:10px}
+.mobile-nav a span{display:block;font-size:17px;margin-bottom:2px}
+.mobile-nav a:active,.mobile-nav a:focus{background:#ffffff20;color:#fff}
+body{padding-bottom:78px}
+}
+@media(min-width:681px){.mobile-nav{display:none}}
+@media print{.mobile-nav{display:none!important}body{background:#fff}.app{max-width:none;padding:0}.actions,.syncbar,.mini-btn{display:none!important}.hero{box-shadow:none}.panel,.field-card,.metric{box-shadow:none;break-inside:avoid}.section-grid{gap:8px}.panel-body{padding:10px}}
+.mobile-nav[hidden],.btn[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<section class="auth-shell" id="authGate" aria-live="polite">
+  <div class="auth-card">
+    <div class="auth-brand"><div class="brandmark">45</div><div class="brandname">FLEX45 <small>DAILY PERFORMANCE SYSTEM</small></div></div>
+    <h1 id="authTitle">Sign in to FLEX45</h1>
+    <p id="authDescription">Sign in to securely access your personal tracker.</p>
+    <form id="authForm">
+      <label id="authNameLabel" for="authName" hidden>Name</label>
+      <input id="authName" name="name" type="text" autocomplete="name" maxlength="120" hidden>
+      <label for="authEmail">Email</label>
+      <input id="authEmail" name="email" type="email" autocomplete="email" required maxlength="254">
+      <label for="authPassword">Password</label>
+      <input id="authPassword" name="password" type="password" autocomplete="current-password" required minlength="10" maxlength="128">
+      <button class="btn primary" id="authSubmit" type="submit">Sign in</button>
+    </form>
+    <form id="verifyForm" hidden>
+      <label for="verificationCode">Email verification code</label>
+      <input id="verificationCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,8}" minlength="6" maxlength="8" required>
+      <button class="btn primary" type="submit">Verify email</button>
+      <div class="auth-links">
+        <button type="button" id="resendVerificationBtn">Resend code</button>
+        <button type="button" id="backToAuthBtn">Back to sign in</button>
+      </div>
+    </form>
+    <form id="resetRequestForm" hidden>
+      <label for="resetEmail">Account email</label>
+      <input id="resetEmail" type="email" autocomplete="email" required maxlength="254">
+      <button class="btn primary" type="submit">Send reset code</button>
+      <div class="auth-links"><button type="button" id="cancelResetBtn">Back to sign in</button></div>
+    </form>
+    <form id="resetForm" hidden>
+      <label for="resetCode">Password reset code</label>
+      <input id="resetCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,8}" minlength="6" maxlength="8" required>
+      <label for="newPassword">New password</label>
+      <input id="newPassword" type="password" autocomplete="new-password" minlength="10" maxlength="128" required>
+      <button class="btn primary" type="submit">Reset password</button>
+      <div class="auth-links"><button type="button" id="cancelResetFormBtn">Back to sign in</button></div>
+    </form>
+    <div class="auth-links">
+      <button type="button" id="authMode">Create an account</button>
+      <button type="button" id="forgotPasswordBtn">Forgot password?</button>
+    </div>
+    <p class="auth-message" id="authMessage" role="status"></p>
+  </div>
+</section>
+<div class="app" id="trackerApp" hidden>
+  <header class="topbar">
+    <div class="brand"><div class="brandmark">45</div><div class="brandname">FLEX45 <small>DAILY PERFORMANCE SYSTEM</small></div></div>
+    <div class="account-actions">
+      <span class="account-label" id="accountLabel"></span>
+      <button class="btn" id="adminBtn" type="button" hidden>Admin dashboard</button>
+      <button class="btn" id="signOutBtn" type="button">Sign out</button>
+    </div>
+    <div class="actions">
+      <button class="btn" id="installBtn" style="display:none">＋ Install app</button>
+      <button class="btn" id="loadBtn">↻ Load saved day</button>
+      <button class="btn" id="printBtn">⇩ Print / PDF</button>
+      <button class="btn" id="csvBtn">⇩ Export CSV</button>
+      <button class="btn primary" id="saveBtn">✓ Save day</button>
+    </div>
+  </header>
+
+  <div id="trackerContent">
+  <section class="hero">
+    <div><div class="eyebrow">Commit today · Transform tomorrow</div><h1>FLEX<span>45</span></h1><p>One day at a time. Small actions. Big results.</p></div>
+    <div class="hero-right"><strong>YOUR DAILY TRACKING SHEET</strong><span>HEALTH · CONNECTIONS · GROWTH · LEADERSHIP</span></div>
+  </section>
+
+  <section class="meta">
+    <div class="field-card"><label for="entryDate">Date</label><input id="entryDate" type="date"></div>
+    <div class="field-card"><label for="dayNumber">Day / 45</label><input id="dayNumber" type="number" min="1" max="45" placeholder="e.g. 1"></div>
+    <div class="field-card"><label for="dayOfWeek">Day of week</label><input id="dayOfWeek" type="text" readonly placeholder="Auto-filled"></div>
+    <div class="field-card"><label for="mainGoal">Today's main goal</label><input id="mainGoal" type="text" placeholder="What matters most today?"></div>
+  </section>
+
+  <main class="section-grid">
+    <section class="panel span-12" id="health">
+      <div class="panel-head head-green"><span class="num">1</span> MY HEALTH & PERSONAL DEVELOPMENT</div>
+      <div class="panel-body triple">
+        <div class="habit">
+          <div class="habit-title"><div class="habit-icon">🥤</div><div><h3>PRODUCT ROUTINE</h3><label class="checkline"><input type="checkbox" id="productRoutine"> Completed</label></div></div>
+          <div class="field"><label>What did I use / experience?</label><textarea id="productExperience" placeholder="Record your routine and experience..."></textarea></div>
+        </div>
+        <div class="habit">
+          <div class="habit-title"><div class="habit-icon">📖</div><div><h3>PERSONAL / PROFESSIONAL DEVELOPMENT — 20 MIN</h3><label class="checkline"><input type="checkbox" id="development"> Completed</label></div></div>
+          <div class="field"><label>What did I learn today?</label><textarea id="learned" placeholder="Key learning..."></textarea></div>
+          <div class="field"><label>One thing I will apply</label><textarea id="applyLearning" placeholder="How will I use it?"></textarea></div>
+        </div>
+        <div class="habit">
+          <div class="habit-title"><div class="habit-icon">🏃</div><div><h3>EXERCISE — 20 MIN</h3><label class="checkline"><input type="checkbox" id="exercise"> Completed</label></div></div>
+          <div class="field"><label>Activity</label><input id="activity" type="text" placeholder="Walking, workout, yoga..."></div>
+          <div class="cols"><div class="field"><label>Duration (min)</label><input id="duration" type="number" min="0" placeholder="20"></div><div class="field"><label>20+ min</label><label class="checkline"><input type="checkbox" id="exercise20"> Completed</label></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel span-6" id="prospects">
+      <div class="panel-head head-blue"><span class="num">2</span> PROSPECTING — 5 NEW CONVERSATIONS</div>
+      <div class="panel-body">
+        <table><thead><tr><th>#</th><th>Person name</th><th>Topic / need</th><th>Follow-up</th></tr></thead><tbody id="prospectsBody"></tbody></table>
+        <div class="table-actions"><span>New conversations completed: <b id="conversationCount">0</b> / 5</span><button class="mini-btn" data-add-row="prospectsBody">＋ Add row</button></div>
+      </div>
+    </section>
+
+    <section class="panel span-6" id="product">
+      <div class="panel-head head-amber"><span class="num">3</span> PRODUCT SHARING — 1 NEW PROSPECT</div>
+      <div class="panel-body">
+        <div class="field"><label>Name / code</label><input id="productProspect" type="text"></div>
+        <div class="field"><label>Their goal / need</label><textarea id="productNeed"></textarea></div>
+        <div class="field"><label>What did I discuss?</label><textarea id="productDiscussed"></textarea></div>
+        <div class="option-grid">
+          <label class="tick"><input type="checkbox" id="productInfo"> Product information shared</label><label class="tick"><input type="checkbox" id="productNotInterested"> Not interested</label>
+          <label class="tick"><input type="checkbox" id="productFollowup"> Follow-up required</label><label class="tick"><input type="checkbox" id="productMoreInfo"> Needs more information</label>
+          <label class="tick"><input type="checkbox" id="productInterested"> Interested</label>
+        </div>
+        <div class="field"><label>Next follow-up</label><input id="productNext" type="text" placeholder="Date / action"></div>
+      </div>
+    </section>
+
+    <section class="panel span-6">
+      <div class="panel-head head-orange"><span class="num">4</span> BUSINESS OPPORTUNITY — 1 NEW PROSPECT</div>
+      <div class="panel-body">
+        <div class="field"><label>Name / code</label><input id="businessProspect" type="text"></div>
+        <div class="field"><label>What interests them?</label><textarea id="businessInterest"></textarea></div>
+        <div class="option-grid">
+          <label class="tick"><input type="checkbox" id="businessShared"> Opportunity shared</label><label class="tick"><input type="checkbox" id="businessFollowup"> Follow-up required</label>
+          <label class="tick"><input type="checkbox" id="businessInterested"> Interested</label><label class="tick"><input type="checkbox" id="businessNotInterested"> Not interested</label>
+          <label class="tick"><input type="checkbox" id="businessMore"> Wants more information</label>
+        </div>
+        <div class="field"><label>Next follow-up</label><input id="businessNext" type="text" placeholder="Date / action"></div>
+      </div>
+    </section>
+
+    <section class="panel span-6">
+      <div class="panel-head head-purple"><span class="num">5</span> SOCIAL MEDIA — 1 UPDATE</div>
+      <div class="panel-body">
+        <div class="field"><label>Today's content</label></div>
+        <div class="content-types">
+          <label class="type"><span class="emoji">🟣</span><input type="checkbox" id="typeStory"> Story</label>
+          <label class="type"><span class="emoji">🎬</span><input type="checkbox" id="typeReel"> Reel</label>
+          <label class="type"><span class="emoji">🟩</span><input type="checkbox" id="typePost"> Post</label>
+          <label class="type"><span class="emoji">🎓</span><input type="checkbox" id="typeEducation"> Educational</label>
+          <label class="type"><span class="emoji">👤</span><input type="checkbox" id="typeJourney"> Personal journey</label>
+          <label class="type"><span class="emoji">👥</span><input type="checkbox" id="typeCommunity"> Customer / community</label>
+          <label class="type"><span class="emoji">💼</span><input type="checkbox" id="typeBusiness"> Business / leadership</label>
+        </div>
+        <div class="field"><label>Topic</label><input id="socialTopic" type="text"></div>
+        <div class="field"><label>Platform</label><div class="option-grid">
+          <label class="tick"><input type="checkbox" id="platformInstagram"> Instagram</label><label class="tick"><input type="checkbox" id="platformFacebook"> Facebook</label>
+          <label class="tick"><input type="checkbox" id="platformWhatsapp"> WhatsApp</label><label class="tick"><input type="checkbox" id="platformYoutube"> YouTube</label>
+        </div></div>
+        <div class="cols"><div class="field"><label>People who responded</label><input id="socialResponses" type="number" min="0" value="0"></div><div class="field"><label>Potential prospects</label><input id="socialProspects" type="number" min="0" value="0"></div></div>
+        <label class="checkline"><input type="checkbox" id="hashtagPosted"> #FLEX45 posted</label>
+      </div>
+    </section>
+
+    <section class="panel span-7">
+      <div class="panel-head head-teal"><span class="num">6</span> FOLLOW-UP TRACKER</div>
+      <div class="panel-body">
+        <div class="field"><label>Follow-ups completed today</label></div>
+        <table><thead><tr><th>Person</th><th>Follow-up result</th><th>Next action</th></tr></thead><tbody id="followupsBody"></tbody></table>
+        <div class="table-actions"><span>Track each conversation to its next action.</span><button class="mini-btn" data-add-row="followupsBody">＋ Add row</button></div>
+      </div>
+    </section>
+
+    <section class="panel span-5">
+      <div class="panel-head head-green"><span class="num">7</span> LEADERSHIP DEVELOPMENT</div>
+      <div class="panel-body">
+        <div class="field"><label>Who did I help today? Name</label><input id="helpedName" type="text"></div>
+        <div class="field"><label>What did I help them with?</label><textarea id="helpedWith"></textarea></div>
+        <div class="field"><label>Did I teach someone something today?</label><div class="option-grid"><label class="tick"><input type="radio" name="taught" value="Yes"> Yes</label><label class="tick"><input type="radio" name="taught" value="No"> No</label></div></div>
+        <div class="field"><label>Did someone on my team complete FLEX45 today?</label><div class="option-grid"><label class="tick"><input type="radio" name="teamCompleted" value="Yes"> Yes</label><label class="tick"><input type="radio" name="teamCompleted" value="No"> No</label></div></div>
+        <div class="field"><label>Who needs encouragement tomorrow?</label><input id="encourage" type="text"></div>
+      </div>
+    </section>
+
+    <section class="panel span-12" id="review">
+      <div class="panel-body" style="display:grid;grid-template-columns:1.1fr 1fr 1.2fr;gap:20px">
+        <div>
+          <h3 style="color:var(--green2);margin:0 0 12px">FLEX45 DAILY SCORE</h3>
+          <div class="score-layout"><div>
+            <table class="score-table"><thead><tr><th>Activity</th><th>Target</th><th>Done</th></tr></thead><tbody>
+              <tr><td>🥤 Product routine</td><td>1</td><td><input type="checkbox" id="scoreProduct"></td></tr>
+              <tr><td>📖 Development</td><td>20 min</td><td><input type="checkbox" id="scoreDevelopment"></td></tr>
+              <tr><td>🏃 Exercise</td><td>20 min</td><td><input type="checkbox" id="scoreExercise"></td></tr>
+              <tr><td>👥 New conversations</td><td>5</td><td><input type="checkbox" id="scoreConversations"></td></tr>
+              <tr><td>🎁 Product sharing</td><td>1</td><td><input type="checkbox" id="scoreProductShare"></td></tr>
+              <tr><td>💼 Business sharing</td><td>1</td><td><input type="checkbox" id="scoreBusiness"></td></tr>
+              <tr><td>📱 Social media</td><td>1</td><td><input type="checkbox" id="scoreSocial"></td></tr>
+            </tbody></table>
+          </div><div class="score-circle"><span>DAILY SCORE</span><strong id="dailyScore">0 / 7</strong><span id="scoreMessage">KEEP GOING</span></div></div>
+        </div>
+        <div>
+          <h3 style="color:var(--green2);margin:0 0 12px">3-MINUTE REFLECTION</h3>
+          <div class="reflection">
+            <div class="reflect-row"><span class="reflect-num">1</span><span>My biggest win today</span></div><input id="reflectionWin" type="text">
+            <div class="reflect-row"><span class="reflect-num">2</span><span>What did I learn?</span></div><input id="reflectionLearn" type="text">
+            <div class="reflect-row"><span class="reflect-num">3</span><span>What didn't go well?</span></div><input id="reflectionMiss" type="text">
+            <div class="reflect-row"><span class="reflect-num">4</span><span>What will I improve tomorrow?</span></div><input id="reflectionImprove" type="text">
+            <div class="reflect-row"><span class="reflect-num">5</span><span>Who did I create value for today?</span></div><input id="reflectionValue" type="text">
+            <div class="reflect-row"><span class="reflect-num">6</span><span>Tomorrow's #1 priority</span></div><input id="reflectionPriority" type="text">
+          </div>
+        </div>
+        <div>
+          <h3 style="color:var(--green2);margin:0 0 12px">DAILY LEADERSHIP SCORE <small style="font-size:10px;color:var(--muted)">(1 = Low · 5 = Excellent)</small></h3>
+          <div id="leadershipRatings"></div>
+          <div style="text-align:right;margin-top:12px;font-weight:850;color:var(--green2)">TOTAL: <strong id="leadershipTotal">0 / 25</strong></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="kpis" aria-label="Important numbers to track">
+    <div class="metric"><div class="ico">💬</div><b id="kpiConversations">0</b><span>CONVERSATIONS</span></div>
+    <div class="metric"><div class="ico">☎️</div><b id="kpiFollowups">0</b><span>FOLLOW-UPS</span></div>
+    <div class="metric"><div class="ico">🥤</div><b id="kpiProduct">0</b><span>PRODUCT SHARES</span></div>
+    <div class="metric"><div class="ico">💼</div><b id="kpiBusiness">0</b><span>BUSINESS SHARES</span></div>
+    <div class="metric"><div class="ico">👤</div><b id="kpiCustomers">0</b><span>NEW CUSTOMERS</span></div>
+    <div class="metric"><div class="ico">🤝</div><b id="kpiProspects">0</b><span>NEW PROSPECTS</span></div>
+    <div class="metric"><div class="ico">📱</div><b id="kpiSocial">0</b><span>SOCIAL POSTS</span></div>
+    <div class="metric"><div class="ico">⭐</div><b id="kpiScore">0 / 7</b><span>FLEX45 SCORE</span></div>
+  </section>
+
+  <div class="syncbar">
+    <div><strong>Cloud storage</strong><div class="sync-state"><span class="dot" id="syncDot"></span><span id="syncStatus">Your saved entries are private to your account.</span></div></div>
+    <div class="actions">
+      <button class="btn" id="importLocalBtn" type="button" hidden>Import old device data</button>
+      <button class="btn primary" id="syncBtn" type="button">↥ Sync pending changes</button>
+    </div>
+  </div>
+  <footer class="footer">FLEX45 · ONE DAY AT A TIME · SMALL ACTIONS · BIG RESULTS</footer>
+  </div>
+  <section class="admin-panel panel" id="adminPanel" hidden>
+    <div class="panel-head head-green"><span class="num">A</span> ADMIN DASHBOARD</div>
+    <div class="panel-body">
+      <div class="admin-toolbar"><p id="adminStatus">Account and usage overview only; personal tracker content is not shown.</p><button class="btn" id="adminBackBtn" type="button">Back to tracker</button></div>
+      <div class="admin-stats" id="adminStats"></div>
+      <table class="account-table"><thead><tr><th>Account</th><th>Joined</th><th>Entries</th><th>Access</th><th>Action</th></tr></thead><tbody id="adminAccounts"></tbody></table>
+    </div>
+  </section>
+</div>
+<nav class="mobile-nav" id="mobileNav" aria-label="Quick navigation" hidden>
+  <a href="#health"><span>✓</span>Daily</a>
+  <a href="#prospects"><span>◎</span>Prospects</a>
+  <a href="#product"><span>↗</span>Sharing</a>
+  <a href="#review"><span>★</span>Review</a>
+</nav>
+<div class="toast" id="toast"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
