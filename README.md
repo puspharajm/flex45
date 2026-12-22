@@ -17,10 +17,10 @@ FLEX45 is an installable daily tracker with Neon Managed Auth, a Neon Function A
    ```dotenv
    VITE_NEON_AUTH_URL=https://YOUR_NEON_AUTH_BASE_URL
    VITE_FLEX45_API_URL=https://YOUR_FLEX45_FUNCTION_URL
-   FLEX45_ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173,https://puspharajm2003.github.io
+   FLEX45_ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173,https://puspharajm.github.io
    ```
 
-   Copy the Auth base URL from the Neon Console's Better Auth settings. The GitHub Pages site is hosted at `https://puspharajm2003.github.io/flex45/`; add its origin, `https://puspharajm2003.github.io` (no repository path or trailing slash), to both `FLEX45_ALLOWED_ORIGINS` and Neon Auth's trusted domains.
+   Copy the Auth base URL from the Neon Console's Better Auth settings. The GitHub Pages site is hosted at `https://puspharajm.github.io/flex45/`; add its origin, `https://puspharajm.github.io` (no repository path or trailing slash), to both `FLEX45_ALLOWED_ORIGINS` and Neon Auth's trusted domains.
 
 4. Install the project packages:
 
